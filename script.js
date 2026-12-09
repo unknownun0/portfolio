@@ -870,7 +870,7 @@ if (canvas) {
   let w, h, dpr;
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.width = window.innerWidth * dpr;S
+    w = canvas.width = window.innerWidth * dpr;
     h = canvas.height = window.innerHeight * dpr;
     canvas.style.width = window.innerWidth + "px";
     canvas.style.height = window.innerHeight + "px";
