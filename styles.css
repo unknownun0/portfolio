@@ -1006,6 +1006,34 @@ section.pad {
 }
 
 /* ---------- cert / experience cards ---------- */
+.photo-card {
+  flex: 0 0 min(520px, 82vw);
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.photo-info {
+  padding: 18px 20px;
+}
+.photo-info h3 {
+  font-family: var(--head);
+  font-size: 16px;
+}
+.photo-info span {
+  color: var(--fg-faint);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
 .cert-card {
   scroll-snap-align: start;
   flex: 0 0 min(320px, 74vw);

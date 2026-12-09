@@ -146,6 +146,38 @@ const DATA = {
       img: "image/github.jpg",
     },
   ],
+  photos: [
+    {
+      title: "Heritage Park Project",
+      org: "Project Preview",
+      img: "image/heritage.png",
+    },
+    {
+      title: "The BLOKC Seminar",
+      org: "Blockchain Technology",
+      img: "image/block.jpg",
+    },
+    {
+      title: "Daytona Seminar",
+      org: "Technical Support",
+      img: "image/daytona.jpg",
+    },
+    {
+      title: "GitHub Seminar",
+      org: "Technical Support",
+      img: "image/github.jpg",
+    },
+    {
+      title: "Project Screenshot",
+      org: "Web Development",
+      img: "image/Screenshot 2026-06-09 092009.png",
+    },
+    {
+      title: "Heritage Park Showcase",
+      org: "System Showcase",
+      img: "image/HERITAGEPARK-ezgif.com-video-to-gif-converter.gif",
+    },
+  ],
   digitalProjects: [
     {
       title: "NEFICO NFC Pubmat Posting",
@@ -410,14 +442,89 @@ function renderExperience() {
   });
 }
 
+function renderPhotos() {
+  const track = document.getElementById("photoTrack");
+  if (!track) return;
+  const isSubPage = window.location.pathname.includes("/portfolio/portfolio/");
+  const photoFiles = [
+    "6109159760008516594.jpg",
+    "6109159760008516595.jpg",
+    "6109159760008516596.jpg",
+    "6109159760008516597.jpg",
+    "6109159760008516598.jpg",
+    "6109159760008516599.jpg",
+    "6109159760008516600.jpg",
+    "6109159760008516601.jpg",
+    "6109159760008516602.jpg",
+    "6109159760008516603.jpg",
+    "6109159760008516604.jpg",
+    "6109159760008516605.jpg",
+    "6109159760008516606.jpg",
+    "6109159760008516607.jpg",
+    "6109159760008516608.jpg",
+    "6109159760008516609.jpg",
+    "6109159760008516610.jpg",
+    "6109159760008516611.jpg",
+    "6109159760008516612.jpg",
+    "6109159760008516613.jpg",
+    "6109159760008516614.jpg",
+    "6109159760008516615.jpg",
+    "6109159760008516616.jpg",
+    "6109159760008516617.jpg",
+    "6109159760008516618.jpg",
+    "6109159760008516619.jpg",
+    "6109159760008516620.jpg",
+    "6109159760008516621.jpg",
+    "6109159760008516622.jpg",
+    "6109159760008516623.jpg",
+    "6109159760008516624.jpg",
+    "6109159760008516625.jpg",
+    "6109159760008516627.jpg",
+    "download.png",
+  ];
+  photoFiles.forEach((fileName, index) => {
+    const folder = isSubPage ? "photographer/" : "portfolio/photographer/";
+    const fallbackFolder = isSubPage
+      ? "portfolio/photographer/"
+      : "photographer/";
+    const title = `Selected Photo ${String(index + 1).padStart(2, "0")}`;
+    const card = el("article", "photo-card");
+    const img = el("img");
+    img.src = folder + fileName;
+    img.alt = title;
+    img.loading = "lazy";
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackTried) {
+        console.error("Could not load selected photo:", img.src);
+        return;
+      }
+      img.dataset.fallbackTried = "true";
+      img.src = fallbackFolder + fileName;
+    });
+    img.addEventListener("click", () => openLightbox(img.currentSrc, title));
+    card.append(img);
+    const info = el("div", "photo-info");
+    info.append(el("h3", null, title));
+    info.append(el("span", null, "Photography"));
+    card.append(info);
+    track.append(card);
+  });
+}
+
 function renderDigitalProjects() {
   const grid = document.getElementById("digGrid");
   if (!grid) return;
-  const adminDig = getAdminData("digital");
-  const items = adminDig || DATA.digitalProjects;
-  if (!items || !items.length) return;
+  const isSubPage = window.location.pathname.includes("/portfolio/portfolio/");
+  const folder = isSubPage ? "digital product/" : "portfolio/digital product/";
+  const fallbackFolder = isSubPage
+    ? "portfolio/digital product/"
+    : "digital product/";
+  const items = Array.from({ length: 22 }, (_, index) => ({
+    title: `Digital Product ${String(index + 1).padStart(2, "0")}`,
+    org: "Digital Design",
+    img: folder + (index + 1) + ".png",
+  }));
   items.forEach((d) => {
-    if (!d) return;
     const card = el("article", "dig-card");
     if (d.img) {
       const imgWrap = el("div", "dig-img-wrap");
@@ -425,7 +532,15 @@ function renderDigitalProjects() {
       img.src = d.img;
       img.alt = (d.title || "") + " Preview";
       img.loading = "lazy";
-      img.addEventListener("click", () => openLightbox(d.img, d.title));
+      img.addEventListener("error", () => {
+        if (img.dataset.fallbackTried) {
+          console.error("Could not load digital project image:", img.src);
+          return;
+        }
+        img.dataset.fallbackTried = "true";
+        img.src = fallbackFolder + (Number(d.title.slice(-2)) || 1) + ".png";
+      });
+      img.addEventListener("click", () => openLightbox(img.currentSrc, d.title));
       imgWrap.append(img);
       card.append(imgWrap);
     }
@@ -755,7 +870,7 @@ if (canvas) {
   let w, h, dpr;
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.width = window.innerWidth * dpr;
+    w = canvas.width = window.innerWidth * dpr;S
     h = canvas.height = window.innerHeight * dpr;
     canvas.style.width = window.innerWidth + "px";
     canvas.style.height = window.innerHeight + "px";
@@ -931,6 +1046,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
   renderCerts();
   renderExperience();
+  renderPhotos();
   renderDigitalProjects();
   renderEducation();
   initCountUp();
@@ -958,5 +1074,13 @@ document.addEventListener("DOMContentLoaded", () => {
     "expFill",
     "expCount",
     (getAdminData("experience") || DATA.experience).length,
+  );
+  initCarousel(
+    "photoTrack",
+    "photoPrev",
+    "photoNext",
+    "photoFill",
+    "photoCount",
+    34,
   );
 });
